@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>잇올 강사 교육 | 성적향상·합격을 만드는 상담 전략</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pptxgenjs/3.12.0/pptxgen.bundled.js"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; background: #1a1a2e; display: flex; flex-direction: column; align-items: center; min-height: 100vh; padding: 20px; }
+
+  #toolbar {
+    display: flex; align-items: center; gap: 8px; margin-bottom: 14px;
+    background: rgba(255,255,255,0.08); padding: 10px 18px; border-radius: 12px;
+    flex-wrap: wrap; justify-content: center;
+  }
+  #toolbar button {
+    background: rgba(255,255,255,0.15); color: #fff; border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 8px; padding: 7px 14px; cursor: pointer; font-size: 13px; font-weight: 600;
+    transition: all 0.2s; white-space: nowrap;
+  }
+  #toolbar button:hover { background: rgba(255,255,255,0.28); transform: translateY(-1px); }
+  #toolbar button.active { background: #f5821f; border-color: #f5821f; }
+  #slideCounter { color: #fff; font-size: 13px; font-weight: 700; padding: 0 8px; }
+
+  #progressBar {
+    width: 100%; max-width: 960px; height: 5px; background: rgba(255,255,255,0.15);
+    border-radius: 3px; margin-bottom: 10px; overflow: hidden;
+  }
+  #progressFill { height: 100%; background: linear-gradient(90deg,#1a5fad,#f5821f); border-radius: 3px; transition: width 0.4s; }
+
+  #slideWrapper {
+    width: 100%; max-width: 960px; position: relative;
+  }
+  .slide {
+    display: none; width: 100%; aspect-ratio: 16/9; border-radius: 16px;
+    overflow: hidden; position: relative; box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  }
+  .slide.active { display: flex; flex-direction: column; }
+
+  /* ─── 배경 테마 ─── */
+  .theme-navy    { background: linear-gradient(135deg, #0d1b4b 0%, #1a2f6b 100%); color: #fff; }
+  .theme-blue    { background: linear-gradient(135deg, #1a5fad 0%, #0e3a72 100%); color: #fff; }
+  .theme-orange  { background: linear-gradient(135deg, #f5821f 0%, #c2560a 100%); color: #fff; }
+  .theme-green   { background: linear-gradient(135deg, #166534 0%, #0d4024 100%); color: #fff; }
+  .theme-purple  { background: linear-gradient(135deg, #5b21b6 0%, #3b0e87 100%); color: #fff; }
+  .theme-teal    { background: linear-gradient(135deg, #0e7490 0%, #0c4a6e 100%); color: #fff; }
+
+  /* ─── 슬라이드 공통 레이아웃 ─── */
+  .slide-inner { padding: 36px 48px; flex: 1; display: flex; flex-direction: column; position: relative; z-index: 2; }
+  .slide-tag { font-size: 11px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; opacity: 0.7; margin-bottom: 8px; }
+  .slide-title { font-size: clamp(20px, 3vw, 30px); font-weight: 900; line-height: 1.2; margin-bottom: 16px; }
+  .slide-title span { color: #ffd600; }
+  .slide-subtitle { font-size: clamp(13px, 1.6vw, 17px); opacity: 0.85; margin-bottom: 20px; }
+
+  /* ─── 컨텐츠 영역 ─── */
+  .content-grid { display: grid; gap: 12px; flex: 1; }
+  .col-2 { grid-template-columns: 1fr 1fr; }
+  .col-3 { grid-template-columns: 1fr 1fr 1fr; }
+
+  .card {
+    background: rgba(255,255,255,0.12); border-radius: 10px; padding: 14px 16px;
+    border-left: 4px solid #ffd600; backdrop-filter: blur(4px);
+  }
+  .card.orange { border-left-color: #f5821f; }
+  .card.blue   { border-left-color: #60b4ff; }
+  .card.green  { border-left-color: #4ade80; }
+  .card.pink   { border-left-color: #f472b6; }
+  .card.white  { border-left-color: #ffffff; }
+
+  .card-icon { font-size: 22px; margin-bottom: 6px; }
+  .card-title { font-size: clamp(11px, 1.4vw, 14px); font-weight: 800; margin-bottom: 4px; color: #ffd600; }
+  .card-body  { font-size: clamp(10px, 1.2vw, 12.5px); line-height: 1.55; opacity: 0.9; }
+
+  .badge { display: inline-block; background: #ffd600; color: #0d1b4b; font-size: 10px; font-weight: 800; padding: 2px 8px; border-radius: 20px; margin-top: 5px; }
+  .badge.orange { background: #f5821f; color: #fff; }
+  .badge.blue   { background: #1a5fad; color: #fff; }
+  .badge.green  { background: #166534; color: #fff; }
+
+  /* ─── 표지 ─── */
+  .cover-content { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+  .cover-logo { font-size: clamp(28px, 5vw, 52px); font-weight: 900; letter-spacing: -1px; margin-bottom: 8px; }
+  .cover-logo span { color: #f5821f; }
+  .cover-main { font-size: clamp(16px, 2.5vw, 26px); font-weight: 900; margin: 12px 0 6px; line-height: 1.3; }
+  .cover-sub  { font-size: clamp(11px, 1.4vw, 15px); opacity: 0.75; margin-bottom: 24px; }
+  .cover-tags { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+  .cover-tag  { background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3); padding: 5px 14px; border-radius: 20px; font-size: 11px; font-weight: 700; }
+  .cover-deco { position: absolute; width: 300px; height: 300px; border-radius: 50%; background: radial-gradient(circle, rgba(245,130,31,0.25), transparent); top: -80px; right: -80px; z-index: 1; }
+  .cover-deco2 { position: absolute; width: 200px; height: 200px; border-radius: 50%; background: radial-gradient(circle, rgba(26,95,173,0.3), transparent); bottom: -60px; left: -60px; z-index: 1; }
+
+  /* ─── 목차 ─── */
+  .toc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; flex: 1; }
+  .toc-item { background: rgba(255,255,255,0.1); border-radius: 10px; padding: 12px 16px; display: flex; align-items: flex-start; gap: 10px; }
+  .toc-num  { background: #f5821f; color: #fff; border-radius: 50%; width: 26px; height: 26px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 900; flex-shrink: 0; margin-top: 1px; }
+  .toc-text { font-size: clamp(10px, 1.2vw, 12.5px); font-weight: 700; line-height: 1.4; }
+  .toc-desc { font-size: 10px; opacity: 0.7; margin-top: 2px; font-weight: 400; }
+
+  /* ─── 학습이론 연결 ─── */
+  .theory-row { display: flex; align-items: stretch; gap: 10px; flex: 1; }
+  .theory-left  { background: rgba(255,255,255,0.1); border-radius: 10px; padding: 16px; flex: 1; display: flex; flex-direction: column; justify-content: center; }
+  .theory-arrow { display: flex; align-items: center; font-size: 24px; color: #ffd600; flex-shrink: 0; }
+  .theory-right { background: rgba(255,215,0,0.15); border: 2px solid #ffd600; border-radius: 10px; padding: 16px; flex: 1; display: flex; flex-direction: column; justify-content: center; }
+
+  /* ─── 시뮬레이션 ─── */
+  .sim-header { background: rgba(255,255,255,0.12); border-radius: 10px; padding: 12px 16px; margin-bottom: 10px; display: flex; align-items: center; gap: 10px; }
+  .sim-type  { background: #ffd600; color: #0d1b4b; border-radius: 8px; padding: 4px 12px; font-size: 11px; font-weight: 900; }
+  .sim-title { font-size: clamp(12px, 1.6vw, 15px); font-weight: 800; }
+  .sim-flow  { display: flex; gap: 6px; flex: 1; align-items: stretch; }
+  .sim-step  { background: rgba(255,255,255,0.1); border-radius: 8px; padding: 10px 12px; flex: 1; font-size: clamp(9px, 1.1vw, 11.5px); line-height: 1.5; }
+  .sim-step-title { font-size: clamp(10px, 1.2vw, 12px); font-weight: 800; color: #ffd600; margin-bottom: 4px; }
+  .sim-arrow { display: flex; align-items: center; font-size: 16px; color: #ffd600; flex-shrink: 0; }
+
+  /* ─── 상담 Q&A ─── */
+  .qa-item { background: rgba(255,255,255,0.1); border-radius: 10px; padding: 13px 16px; margin-bottom: 8px; }
+  .qa-q { font-size: clamp(10px, 1.3vw, 13px); font-weight: 800; color: #ffd600; margin-bottom: 5px; }
+  .qa-a { font-size: clamp(9.5px, 1.15vw, 12px); line-height: 1.55; opacity: 0.9; }
+
+  /* ─── 체크리스트 ─── */
+  .check-section { background: rgba(255,255,255,0.08); border-radius: 10px; padding: 13px 16px; }
+  .check-section-title { font-size: clamp(11px, 1.3vw, 13px); font-weight: 900; color: #ffd600; margin-bottom: 8px; border-bottom: 1px solid rgba(255,215,0,0.3); padding-bottom: 5px; }
+  .check-item { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 5px; font-size: clamp(9.5px, 1.1vw, 11.5px); line-height: 1.4; }
+  .check-box { width: 14px; height: 14px; border: 2px solid rgba(255,255,255,0.5); border-radius: 3px; flex-shrink: 0; margin-top: 1px; cursor: pointer; }
+  .check-box.checked { background: #f5821f; border-color: #f5821f; }
+
+  /* ─── 네비게이션 ─── */
+  #navBar {
+    display: flex; align-items: center; gap: 12px; margin-top: 14px;
+    background: rgba(255,255,255,0.08); padding: 10px 20px; border-radius: 12px;
+  }
+  #navBar button { background: rgba(255,255,255,0.15); color: #fff; border: 1px solid rgba(255,255,255,0.25); border-radius: 8px; padding: 8px 20px; cursor: pointer; font-size: 14px; font-weight: 700; transition: all 0.2s; }
+  #navBar button:hover { background: rgba(255,255,255,0.3); }
+  #dotNav { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; justify-content: center; flex: 1; max-width: 400px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.3); cursor: pointer; transition: all 0.25s; flex-shrink: 0; }
+  .dot.active { background: #f5821f; transform: scale(1.35); }
+
+  /* ─── 섹션 구분 헤더 ─── */
+  .section-badge { background: #ffd600; color: #0d1b4b; display: inline-block; padding: 4px 14px; border-radius: 20px; font-size: 11px; font-weight: 900; margin-bottom: 10px; }
+  .section-badge.orange { background: #f5821f; color: #fff; }
+
+  /* ─── 핵심 수치 강조 ─── */
+  .stat-row { display: flex; gap: 10px; margin-bottom: 12px; }
+  .stat-box { background: rgba(255,255,255,0.12); border-radius: 10px; padding: 10px 14px; flex: 1; text-align: center; }
+  .stat-num { font-size: clamp(18px, 2.5vw, 28px); font-weight: 900; color: #ffd600; }
+  .stat-label { font-size: 10px; opacity: 0.8; margin-top: 2px; }
+
+  /* ─── 이미지 오버레이 ─── */
+  .slide-img { position: absolute; right: 0; bottom: 0; width: 35%; height: 80%; object-fit: cover; opacity: 0.12; z-index: 1; }
+
+  /* ─── 서비스 태그 행 ─── */
+  .service-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+  .service-tag { background: rgba(255,215,0,0.2); border: 1px solid #ffd600; border-radius: 6px; padding: 3px 9px; font-size: 10px; font-weight: 700; color: #ffd600; }
+
+  /* ─── print ─── */
+  @media print {
+    body { background: #fff; padding: 0; }
+    #toolbar, #navBar, #progressBar { display: none !important; }
+    .slide { display: flex !important; page-break-after: always; border-radius: 0; box-shadow: none; }
+    #slideWrapper { max-width: 100%; }
+  }
+
+  /* ─── 편집 모드 ─── */
+  [contenteditable="true"] { outline: 2px dashed rgba(255,215,0,0.6); border-radius: 4px; min-height: 1em; cursor: text; }
+
+  /* ─── 연결맵 ─── */
+  .map-table { width: 100%; border-collapse: separate; border-spacing: 0 6px; }
+  .map-table th { background: rgba(255,255,255,0.12); font-size: 10.5px; font-weight: 800; padding: 7px 10px; text-align: left; }
+  .map-table td { background: rgba(255,255,255,0.07); font-size: 10.5px; padding: 7px 10px; line-height: 1.4; }
+  .map-table tr td:first-child { font-weight: 700; color: #ffd600; border-radius: 6px 0 0 6px; }
+  .map-table tr td:last-child  { border-radius: 0 6px 6px 0; }
+
+  /* ─── 체크리스트 2단 ─── */
+  .check-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; flex: 1; }
+</style>
+</head>
+<body>
+
+<!-- ░░ TOOLBAR ░░ -->
+<div id="toolbar">
+  <span id="slideCounter">1 / 24</span>
+  <button onclick="toggleEdit()" id="editBtn">✏️ 편집 모드</button>
+  <button onclick="addSlide()">➕ 슬라이드 추가</button>
+  <button onclick="deleteSlide()">🗑 현재 삭제</button>
+  <button onclick="window.print()">🖨 PDF 저장</button>
+  <button onclick="exportPPTX()">📥 PPTX 다운로드</button>
+</div>
+
+<!-- ░░ PROGRESS BAR ░░ -->
+<div id="progressBar"><div id="progressFill" style="width:4.17%"></div></div>
+
+<!-- ░░ SLIDE WRAPPER ░░ -->
+<div id="slideWrapper">
+
+  <!-- ══════════════════════════════════════════
+       SLIDE 1 ▸ 표지
+  ══════════════════════════════════════════ -->
+  <div class="slide theme-navy active" data-index="0">
+    <div class="cover-deco"></div>
+    <div class="cover-deco2"></div>
+    <div class="slide-inner cover-content">
+      <div class="cover-logo">it<span>all</span></div>
+      <div style="font-size:12px;opacity:0.6;letter-spacing:3px;margin-bottom:16px;">ITALL TEACHER'S TRAINING</div>
+      <div class="cover-main">성적향상·합격을 만드는<br><span style="color:#ffd600;">잇올 강사 상담 전략</span></div>
+      <div class="cover-sub">학습이론 × 잇올서비스 × 실전 상담 시뮬레이션</div>
+      <div class="cover-tags">
+        <span class="cover-tag">📚 학습이론 연결</span>
+        <span class="cover-tag">🎯 학생상황별 시뮬레이션</span>
+        <span class="cover-tag">🗣 상담대응 Q&A</span>
+        <span class="cover-tag">✅ 신입상담 체크리스트</span>
+      </div>
+      <div style="margin-top:28px;font-size:11px;opacity:0.5;">교과입시팀 | 잇올(itall) 강사교육 자료 | 2026</div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       SLIDE 2 ▸ 목차
+  ══════════════════════════════════════════ -->
+  <div class="slide theme-navy" data-index="1">
+    <div class="slide-inner">
+      <div class="slide-tag">INDEX</div>
+      <div class="slide-title">강의 <span>목차</span></div>
+      <div class="toc-grid">
+        <div class="toc-item">
+          <div class="toc-num">1</div>
+          <div><div class="toc-text">성적향상·합격에 필요한 것들</div><div class="toc-desc">학습심리학 이론 + 잇올서비스 연결</div></div>
+        </div>
+        <div class="toc-item">
+          <div class="toc-num">2</div>
+          <div><div class="toc-text">잇올 서비스 × 학습이론 연결맵</div><div class="toc-desc">6가지 이론 → 6개 서비스 매핑</div></div>
+        </div>
+        <div class="toc-item">
+          <div class="toc-num">3</div>
+          <div><div class="toc-text">학생상황별 활용 시뮬레이션</div><div class="toc-desc">5가지 학생 유형별 서비스 처방</div></div>
+        </div>
+        <div class="toc-item">
+          <div class="toc-num">4</div>
+          <div><div class="toc-text">학생·학부모 상담대응자료</div><div class="toc-desc">예상질문 + 잇올 연결 답변 스크립트</div></div>
+        </div>
+        <div class="toc-item">
+          <div class="toc-num">5</div>
+          <div><div class="toc-text">신입 상담 체크리스트</div><div class="toc-desc">학생현황 파악 → 서비스 연결 필수항목</div></div>
+        </div>
+        <div class="toc-item">
+          <div class="toc-num" style="background:#ffd600;color:#0d1b4b;">Q</div>
+          <div><div class="toc-text">Q&A · 마무리</div><div class="toc-desc">현장 질의응답 및 핵심 요약</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       SLIDE 3 ▸ Part 1 헤더 - 성적향상의 핵심
+  ══════════════════════════════════════════ -->
+  <div class="slide theme-blue" data-index="2">
+    <div class="slide-inner">
+      <div class="section-badge">PART 1</div>
+      <div class="slide-title">성적향상과 합격,<br><span>무엇이 결정하는가?</span></div>
+      <div class="slide-subtitle">학생들이 실패하는 진짜 이유와 잇올이 해결하는 방식</div>
+      <div class="stat-row">
+        <div class="stat-box"><div class="stat-num">34,000+</div><div class="stat-label">잇올 누적 합격 실적</div></div>
+        <div class="stat-box"><div class="stat-num">260억</div><div class="stat-label">누적 장학금 지급</div></div>
+        <div class="stat-box"><div class="stat-num">연 8회</div><div class="stat-label">자체 공식 모의고사</div></div>
+        <div class="stat-box"><div class="stat-num">연 124회</div><div class="stat-label">실전 바이오리듬 훈련</div></div>
+      </div>
+      <div class="content-grid col-2">
+        <div class="card">
+          <div class="card-icon">❌</div>
+          <div class="card-title">학생들이 실패하는 3가지 이유</div>
+          <div class="card-body">① 배운 것을 잊어버린다 (기억의 한계)<br>② 무엇을 모르는지 모른다 (메타인지 부재)<br>③ 왜 공부하는지 모른다 (동기 결핍)</div>
+        </div>
+        <div class="card orange">
+          <div class="card-icon">✅</div>
+          <div class="card-title">잇올이 해결하는 방식</div>
+          <div class="card-body">① 과학적 복습 시스템 → <strong>스파르타 플래너</strong><br>② AI 취약점 분석 → <strong>더박스 AI + LCA</strong><br>③ 동기·성과 시스템 → <strong>빌보드 + 올키 장학</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       SLIDE 4 ▸ 학습이론 1 - 망각곡선
+  ══════════════════════════════════════════ -->
+  <div class="slide theme-blue" data-index="3">
+    <div class="slide-inner">
+      <div class="slide-tag">학습이론 01</div>
+      <div class="slide-title">에빙하우스 <span>망각곡선</span></div>
+      <div class="theory-row">
+        <div class="theory-left">
+          <div style="font-size:13px;font-weight:800;color:#ffd600;margin-bottom:8px;">📉 이론 핵심</div>
+          <div style="font-size:11.5px;line-height:1.6;opacity:0.9;">학습 후 <strong>1일이면 50% 이상 망각</strong>, 1주 후 약 77% 소실.<br><br>
+          반복 복습이 없으면 아무리 열심히 공부해도 기억이 사라진다.<br><br>
+          ✔ 최적 복습 타이밍: 학습 후 <strong>1일 → 7일 → 30일</strong> 주기</div>
+          <div class="service-tags" style="margin-top:12px;">
+            <span style="font-size:10px;opacity:0.7;">관련 개념: 분산 복습 / 간격 반복 / 기억 공고화</span>
+          </div>
+        </div>
+        <div class="theory-arrow">→</div>
+        <div class="theory-right">
+          <div style="font-size:13px;font-weight:800;color:#ffd600;margin-bottom:8px;">🎯 잇올 서비스 연결</div>
+          <div style="font-size:20px;margin-bottom:6px;">📋 스파르타 플래너</div>
+          <div style="font-size:11.5px;line-height:1.6;">• 일일/주간 학습계획 수립 및 추적<br>• 복습 주기 자동 알림 및 체크<br>• 실행률 시각화로 공부 습관 형성<br>• 몰입관과 연동해 계획-실행 통합</div>
+          <div class="service-tags">
+            <span class="service-tag">스파르타 플래너</span>
+            <span class="service-tag">몰입관</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       SLIDE 5 ▸ 학습이론 2 - 메타인지
+  ══════════════════════════════════════════ -->
+  <div class="slide theme-blue" data-index="4">
+    <div class="slide-inner">
+      <div class="slide-tag">학습이론 02</div>
+      <div class="slide-title">메타인지 이론 —<br><span>나는 무엇을 모르는가?</span></div>
+      <div class="theory-row">
+        <div class="theory-left">
+          <div style="font-size:13px;font-weight:800;color:#ffd600;margin-bottom:8px;">🧠 이론 핵심</div>
+          <div style="font-size:11.5px;line-height:1.6;opacity:0.9;">상위 성취 학생의 핵심 역량은 <strong>"자신의 모름을 아는 것"</strong>.<br><br>
+          메타인지가 높은 학생 → 취약점 파악 → 집중 보완 → 점수 상승.<br><br>
+          ✔ 단순 암기보다 <strong>자기평가·약점 인식</strong>이 성적을 좌우한다.</div>
+        </div>
+        <div class="theory-arrow">→</div>
+        <div class="theory-right">
+          <div style="font-size:13px;font-weight:800;color:#ffd600;margin-bottom:8px;">🎯 잇올 서비스 연결</div>
+          <div style="font-size:18px;margin-bottom:4px;">🤖 더박스 AI (THE BOX)</div>
+          <div style="font-size:11px;line-height:1.5;margin-bottom:10px;">• AI가 취약 개념·유형 자동 분석<br>• 맞춤 문제 제공으로 약점 집중 훈련</div>
+          <div style="font-size:18px;margin-bottom:4px;">📊 LCA 진단</div>
+          <div style="font-size:11px;line-height:1.5;">• 학습 역량 종합 진단 (Learning Capacity Assessment)<br>• 인지/정서/행동 영역 다차원 분석<br>• 객관적 약점 파악 → 맞춤 처방</div>
+          <div class="service-tags">
+            <span class="service-tag">더박스 AI</span>
+            <span class="service-tag">LCA 진단</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       SLIDE 6 ▸ 학습이론 3 - 자기결정이론
+  ══════════════════════════════════════════ -->
+  <div class="slide theme-blue" data-index="5">
+    <div class="slide-inner">
+      <div class="slide-tag">학습이론 03</div>
+      <div class="slide-title">자기결정이론(SDT) —<br><span>동기는 만들 수 있다</span></div>
+      <div class="theory-row">
+        <div class="theory-left">
+          <div style="font-size:13px;font-weight:800;color:#ffd600;margin-bottom:8px;">💡 이론 핵심</div>
+          <div style="font-size:11.5px;line-height:1.6;opacity:0.9;">인간은 <strong>자율성·유능감·관계성</strong> 3가지 욕구가 충족될 때 내적 동기가 생긴다.<br><br>
+          ✔ 자율성: 스스로 선택한다는 느낌<br>
+          ✔ 유능감: 잘하고 있다는 느낌<br>
+          ✔ 관계성: 소속된다는 느낌</div>
+        </div>
+        <div class="theory-arrow">→</div>
+        <div class="theory-right">
+          <div style="font-size:13px;font-weight:800;color:#ffd600;margin-bottom:8px;">🎯 잇올 서비스 연결</div>
+          <div style="font-size:16px;margin-bottom:4px;">🏆 빌보드 시스템</div>
+          <div style="font-size:11px;line-height:1.5;margin-bottom:8px;">• 몰공 빌보드: 집중시간 랭킹 → <strong>유능감</strong><br>• 성적 빌보드: 모의고사 TOP 100/200 → <strong>자율성+유능감</strong></div>
+          <div style="font-size:16px;margin-bottom:4px;">🎓 올키 장학</div>
+          <div style="font-size:11px;line-height:1.5;">• 성적 올키 프리미엄: 수강료 100% 지원<br>• 명문대 올키 프리미엄 → <strong>목표 동기 강화</strong></div>
+          <div class="service-tags">
+            <span class="service-tag">빌보드 시스템</span>
+            <span class="service-tag">올키 장학</span>
+            <span class="service-tag">꿈나무 장학</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       SLIDE 7 ▸ 학습이론 4+5+6
+  ══════════════════════════════════════════ -->
+  <div class="slide theme-blue" data-index="6">
+    <div class="slide-inner">
+      <div class="slide-tag">학습이론 04 · 05 · 06</div>
+      <div class="slide-title">분산학습 · 사회적학습이론 · <span>성장형 마인드셋</span></div>
+      <div class="content-grid col-3" style="flex:1;">
+        <div class="card">
+          <div class="card-icon">⏰</div>
+          <div class="card-title">분산학습 효과</div>
+          <div class="card-body">일정 간격으로 반복 학습할 때 기억 효율 극대화. 수능 당일 실전 컨디션 체화 필요.</div>
+          <div class="badge">→ 실전바이오리듬</div>
+          <div style="font-size:10px;margin-top:5px;opacity:0.8;">• 수능 시간표 맞춤 생체리듬 훈련<br>• 연 124회 시행</div>
+        </div>
+        <div class="card blue">
+          <div class="card-icon">👥</div>
+          <div class="card-title">사회적 학습이론</div>
+          <div class="card-body">학습 환경과 또래·모델링 효과. 주변의 공부하는 분위기가 개인 집중력을 높인다.</div>
+          <div class="badge blue">→ 몰입관 + 3중담임제</div>
+          <div style="font-size:10px;margin-top:5px;opacity:0.8;">• 몰입관: 실시간 집중도 관리<br>• 3중담임제: 학습+생활+입시</div>
+        </div>
+        <div class="card green">
+          <div class="card-icon">🌱</div>
+          <div class="card-title">성장형 마인드셋</div>
+          <div class="card-body">능력은 노력으로 키울 수 있다는 믿음. 실패를 성장 기회로 보는 시각이 성취를 높인다.</div>
+          <div class="badge green">→ 꿈나무장학 + CA멘토</div>
+          <div style="font-size:10px;margin-top:5px;opacity:0.8;">• 저소득층 50~100% 지원<br>• 명문대 현직 대학생 1:1 멘토링</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       SLIDE 8 ▸ 잇올 서비스 × 학습이론 연결맵
+  ══════════════════════════════════════════ -->
+  <div class="slide theme-navy" data-index="7">
+    <div class="slide-inner">
+      <div class="slide-tag">SUMMARY MAP</div>
+      <div class="slide-title">잇올 서비스 × 학습이론 <span>연결 전체 맵</span></div>
+      <div style="flex:1;overflow:hidden;">
+        <table class="map-table">
+          <thead>
+            <tr>
+              <th>학습이론</th>
+              <th>핵심 문제</th>
+              <th>잇올 서비스</th>
+              <th>기대 효과</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>에빙하우스 망각곡선</td>
+              <td style="font-size:10px;opacity:0.85;">배운 것을 잊어버림</td>
+              <td><span class="service-tag">스파르타 플래너</span></td>
+              <td style="font-size:10px;opacity:0.85;">복습 주기 자동화 → 기억 보존</td>
+            </tr>
+            <tr>
+              <td>메타인지 이론</td>
+              <td style="font-size:10px;opacity:0.85;">모르는 걸 모름</td>
+              <td><span class="service-tag">더박스 AI</span> <span class="service-tag">LCA 진단</span></td>
+              <td style="font-size:10px;opacity:0.85;">취약점 AI 분석 → 정밀 보완</td>
+            </tr>
+            <tr>
+              <td>자기결정이론(SDT)</td>
+              <td style="font-size:10px;opacity:0.85;">동기 부족</td>
+              <td><span class="service-tag">빌보드</span> <span class="service-tag">올키 장학</span></td>
+              <td style="font-size:10px;opacity:0.85;">유능감·목표의식 강화</td>
+            </tr>
+            <tr>
+              <td>분산학습 효과</td>
+              <td style="font-size:10px;opacity:0.85;">수능당일 컨디션 실패</td>
+              <td><span class="service-tag">실전바이오리듬</span></td>
+              <td style="font-size:10px;opacity:0.85;">수능 리듬 체화 (연 124회)</td>
+            </tr>
+            <tr>
+              <td>사회적 학습이론</td>
+              <td style="font-size:10px;opacity:0.85;">집중 환경 부재</td>
+              <td><span class="service-tag">몰입관</span> <span class="service-tag">3중담임제</span></td>
+              <td style="font-size:10px;opacity:0.85;">몰입 환경 + 체계적 관리</td>
+            </tr>
+            <tr>
+              <td>성장형 마인드셋</td>
+              <td style="font-size:10px;opacity:0.85;">포기·자존감 저하</td>
+              <td><span class="service-tag">꿈나무 장학</span> <span class="service-tag">CA 멘토링</span></td>
+              <td style="font-size:10px;opacity:0.85;">가능성 확장 + 롤모델 제시</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       SLIDE 9 ▸ Part 2 헤더 - 시뮬레이션
+  ══════════════════════════════════════════ -->
+  <div class="slide theme-green" data-index="8">
+    <div class="slide-inner">
+      <div class="section-badge orange">PART 2</div>
+      <div class="slide-title">학생상황별<br><span>잇올 서비스 활용 시뮬레이션</span></div>
+      <div class="slide-subtitle">5가지 학생 유형을 통해 서비스 처방 흐름을 익힙니다</div>
+      <div class="content-grid col-3" style="flex:1;">
+        <div class="card">
+          <div class="card-icon">😓</div>
+          <div class="card-title">유형 ①</div>
+          <div class="card-body">성적이 정체된 학생<br><span style="color:#ffd600;">취약점을 모르는 경우</span></div>
+        </div>
+        <div class="card orange">
+          <div class="card-icon">📱</div>
+          <div class="card-title">유형 ②</div>
+          <div class="card-body">집중력이 부족한 학생<br><span style="color:#ffd600;">스마트폰·산만한 환경</span></div>
+        </div>
+        <div class="card blue">
+          <div class="card-icon">📅</div>
+          <div class="card-title">유형 ③</div>
+          <div class="card-body">계획 없이 공부하는 학생<br><span style="color:#ffd600;">시간 관리 실패</span></div>
+        </div>
+        <div class="card green">
+          <div class="card-icon">😔</div>
+          <div class="card-title">유형 ④</div>
+          <div class="card-body">동기부여가 부족한 학생<br><span style="color:#ffd600;">무기력·목표 부재</span></div>
+        </div>
+        <div class="card">
+          <div class="card-icon">🎓</div>
+          <div class="card-title">유형 ⑤</div>
+          <div class="card-body">입시 전략이 필요한 학생<br><span style="color:#ffd600;">학종·수시·정시 고민</span></div>
+        </div>
+        <div class="card white" style="display:flex;align-items:center;justify-content:center;">
+          <div style="text-align:center;opacity:0.7;font-size:12px;">각 유형별<br>→ 다음 슬라이드에서<br>상세 시뮬레이션</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       SLIDE 10 ▸ 시뮬레이션 ① 성적 정체
+  ══════════════════════════════════════════ -->
+  <div class="slide theme-green" data-index="9">
+    <div class="slide-inner">
+      <div class="sim-header">
+        <span class="sim-type">유형 ①</span>
+        <span class="sim-title">😓 성적이 정체된 학생 — "열심히 하는데 점수가 안 올라요"</span>
+      </div>
+      <div class="sim-flow" style="flex:1;">
+        <div class="sim-step">
+          <div class="sim-step-title">📋 상황 파악</div>
+          오답 원인 미파악<br>취약 단원 반복 실수<br>공부 시간은 많으나<br>효율 낮음
+        </div>
+        <div class="sim-arrow">▶</div>
+        <div class="sim-step">
+          <div class="sim-step-title">🔍 LCA 진단</div>
+          학습 역량 종합 진단<br>인지·정서·행동<br>3영역 약점 확인<br>객관적 데이터 확보
+        </div>
+        <div class="sim-arrow">▶</div>
+        <div class="sim-step">
+          <div class="sim-step-title">🤖 더박스 AI</div>
+          AI 취약 유형 분석<br>맞춤 문제 제공<br>오답 패턴 추적<br>약점 집중 훈련
+        </div>
+        <div class="sim-arrow">▶</div>
+        <div class="sim-step">
+          <div class="sim-step-title">📈 결과 확인</div>
+          성적 빌보드 등록<br>월별 성취도 체크<br>담임과 면담<br>목표 재설정
+        </div>
+      </div>
+      <div class="service-tags" style="margin-top:10px;">
+        <span class="service-tag">LCA 진단</span>
+        <span class="service-tag">더박스 AI</span>
+        <span class="service-tag">올클관리</span>
+        <span class="service-tag">3중담임제</span>
+        <span style="font-size:10px;opacity:0.7;align-self:center;">💬 상담 포인트: "지금 뭘 모르는지 AI가 찾아줍니다. 감으로 공부하는 시대는 끝났어요."</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       SLIDE 11 ▸ 시뮬레이션 ② 집중력 부족
+  ══════════════════════════════════════════ -->
+  <div class="slide theme-green" data-index="10">
+    <div class="slide-inner">
+      <div class="sim-header">
+        <span class="sim-type">유형 ②</span>
+        <span class="sim-title">📱 집중력이 부족한 학생 — "공부하려고 앉아도 집중이 안 돼요"</span>
+      </div>
+      <div class="sim-flow" style="flex:1;">
+        <div class="sim-step">
+          <div class="sim-step-title">📋 상황 파악</div>
+          스마트폰 의존<br>자습 환경 불량<br>30분 이상 집중<br>불가능
+        </div>
+        <div class="sim-arrow">▶</div>
+        <div class="sim-step">
+          <div class="sim-step-title">🏠 몰입관 입실</div>
+          전용 몰입 학습 공간<br>실시간 집중도 관리<br>AI 기반 자리 배정<br>폰 사용 제한 환경
+        </div>
+        <div class="sim-arrow">▶</div>
+        <div class="sim-step">
+          <div class="sim-step-title">📋 스파르타 플래너</div>
+          일일 학습 계획 수립<br>시간대별 과목 배분<br>집중 블록 설정<br>실행률 자동 기록
+        </div>
+        <div class="sim-arrow">▶</div>
+        <div class="sim-step">
+          <div class="sim-step-title">🏆 몰공 빌보드</div>
+          일일 집중시간 랭킹<br>또래 경쟁 유도<br>집중 습관 형성<br>자기효능감 상승
+        </div>
+      </div>
+      <div class="service-tags" style="margin-top:10px;">
+        <span class="service-tag">몰입관</span>
+        <span class="service-tag">스파르타 플래너</span>
+        <span class="service-tag">빌보드(몰공)</span>
+        <span style="font-size:10px;opacity:0.7;align-self:center;">💬 상담 포인트: "집중이 안 되는 건 의지 문제가 아니라 환경 문제입니다. 몰입관이 환경을 바꿔드려요."</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       SLIDE 12 ▸ 시뮬레이션 ③ 계획 없는 학생
+  ══════════════════════════════════════════ -->
+  <div class="slide theme-green" data-index="11">
+    <div class="slide-inner">
+      <div class="sim-header">
+        <span class="sim-type">유형 ③</span>
+        <span class="sim-title">📅 계획 없이 공부하는 학생 — "매일 열심히 하는데 D-day가 겁나요"</span>
+      </div>
+      <div class="sim-flow" style="flex:1;">
+        <div class="sim-step">
+          <div class="sim-step-title">📋 상황 파악</div>
+          즉흥 공부 패턴<br>과목 편식 심함<br>시험 전 벼락치기<br>학습량 점검 없음
+        </div>
+        <div class="sim-arrow">▶</div>
+        <div class="sim-step">
+          <div class="sim-step-title">📋 스파르타 플래너</div>
+          주간·월간 로드맵<br>과목별 학습량 배분<br>에빙하우스 복습 주기<br>자동 반영
+        </div>
+        <div class="sim-arrow">▶</div>
+        <div class="sim-step">
+          <div class="sim-step-title">⏰ 실전바이오리듬</div>
+          수능 시간표 맞춤<br>생체리듬 훈련 (연 124회)<br>실전 감각 체화<br>D-day 컨디션 관리
+        </div>
+        <div class="sim-arrow">▶</div>
+        <div class="sim-step">
+          <div class="sim-step-title">📊 올클관리</div>
+          출석·성취도 통합<br>담임 모니터링<br>목표 달성률 확인<br>피드백 루프 완성
+        </div>
+      </div>
+      <div class="service-tags" style="margin-top:10px;">
+        <span class="service-tag">스파르타 플래너</span>
+        <span class="service-tag">실전바이오리듬</span>
+        <span class="service-tag">올클관리</span>
+        <span style="font-size:10px;opacity:0.7;align-self:center;">💬 상담 포인트: "수능은 그날 최상의 컨디션을 내는 것도 실력입니다. 연 124회 훈련이 그것을 만들어줘요."</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       SLIDE 13 ▸ 시뮬레이션 ④ 동기 부족
+  ══════════════════════════════════════════ -->
+  <div class="slide theme-green" data-index="12">
+    <div class="slide-inner">
+      <div class="sim-header">
+        <span class="sim-type">유형 ④</span>
+        <span class="sim-title">😔 동기부여가 부족한 학생 — "왜 공부해야 하는지 모르겠어요"</span>
+      </div>
+      <div class="sim-flow" style="flex:1;">
+        <div class="sim-step">
+          <div class="sim-step-title">📋 상황 파악</div>
+          목표 없음<br>무기력감 · 번아웃<br>자존감 저하<br>주변 환경 지지 부족
+        </div>
+        <div class="sim-arrow">▶</div>
+        <div class="sim-step">
+          <div class="sim-step-title">🌱 꿈나무 장학</div>
+          저소득층 50~100%<br>수강료 지원<br>드림키퍼 멘토링<br>가능성 확신 제공
+        </div>
+        <div class="sim-arrow">▶</div>
+        <div class="sim-step">
+          <div class="sim-step-title">🎓 CA 멘토링</div>
+          현직 명문대생<br>1:1 멘토링<br>합격 스토리 공유<br>롤모델 효과
+        </div>
+        <div class="sim-arrow">▶</div>
+        <div class="sim-step">
+          <div class="sim-step-title">🏆 빌보드 + 올키</div>
+          집중시간 랭킹 노출<br>성적 TOP 등록<br>올키 장학 목표 설정<br>수강료 100% 환급
+        </div>
+      </div>
+      <div class="service-tags" style="margin-top:10px;">
+        <span class="service-tag">꿈나무 장학</span>
+        <span class="service-tag">CA 멘토링</span>
+        <span class="service-tag">올키 장학</span>
+        <span class="service-tag">빌보드</span>
+        <span style="font-size:10px;opacity:0.7;align-self:center;">💬 상담 포인트: "선배들이 해냈습니다. 잇올에서 34,000명이 합격했고, 그 선배들이 직접 가르쳐줍니다."</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       SLIDE 14 ▸ 시뮬레이션 ⑤ 입시전략
+  ══════════════════════════════════════════ -->
+  <div class="slide theme-green" data-index="13">
+    <div class="slide-inner">
+      <div class="sim-header">
+        <span class="sim-type">유형 ⑤</span>
+        <span class="sim-title">🎓 입시 전략이 필요한 학생 — "수시? 정시? 뭘 준비해야 할지 모르겠어요"</span>
+      </div>
+      <div class="sim-flow" style="flex:1;">
+        <div class="sim-step">
+          <div class="sim-step-title">📋 상황 파악</div>
+          내신·수능 전략 혼재<br>생활기록부 미관리<br>지원 전략 부재<br>정보 부족
+        </div>
+        <div class="sim-arrow">▶</div>
+        <div class="sim-step">
+          <div class="sim-step-title">📓 잇올 생활기록부</div>
+          학생부 체계적 관리<br>입시 컨설팅 연동<br>비교과 활동 기록<br>전략적 지원 설계
+        </div>
+        <div class="sim-arrow">▶</div>
+        <div class="sim-step">
+          <div class="sim-step-title">📝 공식 모의고사</div>
+          연 8회 자체 시험<br>(더 프리미엄)<br>성적 분석 및<br>지원 가능 대학 확인
+        </div>
+        <div class="sim-arrow">▶</div>
+        <div class="sim-step">
+          <div class="sim-step-title">🎪 입시콘서트</div>
+          연 3회 입시 설명회<br>(봄·여름·겨울)<br>최신 입시 트렌드<br>전문가 직접 상담
+        </div>
+      </div>
+      <div class="service-tags" style="margin-top:10px;">
+        <span class="service-tag">잇올 생활기록부</span>
+        <span class="service-tag">공식 모의고사</span>
+        <span class="service-tag">입시콘서트</span>
+        <span class="service-tag">3중담임제</span>
+        <span style="font-size:10px;opacity:0.7;align-self:center;">💬 상담 포인트: "학습담임 + 생활담임 + 입시담임, 3명의 전문가가 함께 전략을 짜드립니다."</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       SLIDE 15 ▸ Part 3 헤더 - 상담대응
+  ══════════════════════════════════════════ -->
+  <div class="slide theme-purple" data-index="14">
+    <div class="slide-inner">
+      <div class="section-badge">PART 3</div>
+      <div class="slide-title">학생·학부모<br><span>상담대응자료</span></div>
+      <div class="slide-subtitle">잇올을 통해 무엇을 얻는지, 어떻게 성적향상·합격으로 이어지는지 명확히 전달합니다</div>
+      <div class="content-grid col-3" style="flex:1;">
+        <div class="card">
+          <div class="card-icon">🎯</div>
+          <div class="card-title">상담 3대 핵심 질문</div>
+          <div class="card-body">① 지금 무엇이 문제인가?<br>② 무엇을 얻고 싶은가?<br>③ 잇올이 어떻게 도와주는가?</div>
+        </div>
+        <div class="card orange">
+          <div class="card-icon">🗣</div>
+          <div class="card-title">학부모 상담 포인트</div>
+          <div class="card-body">객관적 데이터 제시<br>장학 혜택 강조<br>관리 시스템 설명<br>합격 실적 공유</div>
+        </div>
+        <div class="card blue">
+          <div class="card-icon">👦</div>
+          <div class="card-title">학생 상담 포인트</div>
+          <div class="card-body">동기 파악 우선<br>취약점 같이 찾기<br>소속감·공동체 강조<br>구체적 목표 설정</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       SLIDE 16 ▸ 학부모 예상 Q&A ①
+  ══════════════════════════════════════════ -->
+  <div class="slide theme-purple" data-index="15">
+    <div class="slide-inner">
+      <div class="slide-tag">학부모 상담 Q&A ①</div>
+      <div class="slide-title">학부모 <span>예상질문과 답변</span></div>
+      <div style="flex:1;overflow:hidden;">
+        <div class="qa-item">
+          <div class="qa-q">Q1. 다른 학원이랑 뭐가 다른가요? 왜 잇올이어야 하나요?</div>
+          <div class="qa-a">A. 잇올은 단순 강의가 아닌 <strong>학습 전 과정의 시스템</strong>입니다. AI 취약점 분석(더박스), 실시간 집중 관리(몰입관), 수능 리듬 훈련(바이오리듬), 생활기록부 관리까지 — 성적향상에 필요한 모든 것을 한 곳에서 해결합니다. 34,000건 이상의 합격 실적이 증명합니다.</div>
+        </div>
+        <div class="qa-item">
+          <div class="qa-q">Q2. 비용이 부담스러운데, 장학금 혜택이 있나요?</div>
+          <div class="qa-a">A. 성적이 오르면 <strong>수강료 100% 환급</strong>되는 올키 프리미엄 장학 제도가 있습니다. 또한 형편이 어려운 가정을 위해 꿈나무 장학(50~100% 지원)도 운영합니다. 잇올은 지금까지 <strong>260억 원</strong>의 장학금을 지급했습니다.</div>
+        </div>
+        <div class="qa-item">
+          <div class="qa-q">Q3. 아이가 학원을 다니는데 집에서 어떻게 확인할 수 있나요?</div>
+          <div class="qa-a">A. <strong>올클관리(ALLCL)</strong> 시스템을 통해 출석, 성취도, 학습 진행 상황을 실시간으로 확인하실 수 있습니다. 또한 학습담임·생활담임·입시담임의 <strong>3중담임제</strong>로 아이의 전반적인 상황을 함께 관리합니다.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       SLIDE 17 ▸ 학부모 예상 Q&A ②
+  ══════════════════════════════════════════ -->
+  <div class="slide theme-purple" data-index="16">
+    <div class="slide-inner">
+      <div class="slide-tag">학부모 상담 Q&A ②</div>
+      <div class="slide-title">학부모 예상질문 — <span>성적향상·합격 관련</span></div>
+      <div style="flex:1;overflow:hidden;">
+        <div class="qa-item">
+          <div class="qa-q">Q4. 잇올을 다니면 실제로 성적이 오르나요? 근거가 있나요?</div>
+          <div class="qa-a">A. 잇올의 LCA 진단 + 더박스 AI 시스템은 <strong>메타인지 기반</strong>으로 학생이 모르는 부분을 정확히 찾아냅니다. 성적 빌보드 TOP 100/200 등록 학생들의 데이터와 연 8회 공식 모의고사 성적 추이로 향상 과정을 객관적으로 확인할 수 있습니다.</div>
+        </div>
+        <div class="qa-item">
+          <div class="qa-q">Q5. 생활기록부 관리도 도움받을 수 있나요?</div>
+          <div class="qa-a">A. 네, <strong>잇올 생활기록부 서비스</strong>를 통해 학생부 전반을 체계적으로 관리하고, 입시 컨설팅과 연동하여 수시/학종 전략을 함께 수립합니다. 연 3회 입시콘서트(봄·여름·겨울)에서 최신 입시 정보도 제공합니다.</div>
+        </div>
+        <div class="qa-item">
+          <div class="qa-q">Q6. 수능 당일 컨디션 관리도 신경 써주나요?</div>
+          <div class="qa-a">A. <strong>실전바이오리듬</strong> 프로그램이 수능 시간표에 맞춘 생체리듬을 훈련합니다. 연 124회 시행으로 수능 당일 최상의 컨디션을 만들어냅니다. 이는 분산학습 효과를 실전 적용한 잇올만의 차별화 프로그램입니다.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       SLIDE 18 ▸ 학생 예상 Q&A
+  ══════════════════════════════════════════ -->
+  <div class="slide theme-purple" data-index="17">
+    <div class="slide-inner">
+      <div class="slide-tag">학생 상담 Q&A</div>
+      <div class="slide-title">학생 <span>예상질문과 답변</span></div>
+      <div style="flex:1;overflow:hidden;">
+        <div class="qa-item">
+          <div class="qa-q">Q1. 저 원래 공부 못하는데 따라갈 수 있을까요?</div>
+          <div class="qa-a">A. 더박스 AI가 지금 내 수준에서 시작할 수 있는 맞춤 문제를 제공해요. LCA 진단으로 어디서부터 시작할지 정확히 알 수 있고, CA 멘토(명문대 선배)가 "나도 그랬었어"라고 옆에서 함께해줍니다. <strong>잇올 34,000명 합격자 중 많은 분이 그런 상황에서 시작했어요.</strong></div>
+        </div>
+        <div class="qa-item">
+          <div class="qa-q">Q2. 공부하면 뭔가 보상이 있나요?</div>
+          <div class="qa-a">A. 집중시간이 쌓이면 <strong>몰공 빌보드</strong>에 이름이 오르고, 성적이 오르면 <strong>성적 빌보드</strong> TOP에 들어가요. 그리고 성적 목표를 달성하면 <strong>수강료를 돌려받는</strong> 올키 장학도 있습니다. 노력한 만큼 실질적인 보상이 있어요.</div>
+        </div>
+        <div class="qa-item">
+          <div class="qa-q">Q3. 스마트폰 때문에 집중이 안 되는데 어떻게 해요?</div>
+          <div class="qa-a">A. 몰입관 공간에서는 집중도를 실시간으로 관리하고, 방해 요소 없이 공부할 수 있는 환경을 만들어줘요. 혼자서 의지로 버티는 게 아니라, <strong>환경 자체가 집중을 만들어주는 구조</strong>예요.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       SLIDE 19 ▸ 잇올을 통해 얻는 것
+  ══════════════════════════════════════════ -->
+  <div class="slide theme-purple" data-index="18">
+    <div class="slide-inner">
+      <div class="slide-tag">상담 핵심 메시지</div>
+      <div class="slide-title">잇올을 통해 <span>무엇을 얻는가?</span></div>
+      <div class="content-grid col-3" style="flex:1;">
+        <div class="card">
+          <div class="card-icon">📈</div>
+          <div class="card-title">성적 향상</div>
+          <div class="card-body">AI 취약점 분석(더박스) + 과학적 복습(스파르타 플래너)으로 <strong>빠르고 정확한 성적 상승</strong> 실현</div>
+          <div class="badge">핵심 서비스: LCA·더박스AI</div>
+        </div>
+        <div class="card orange">
+          <div class="card-icon">🏆</div>
+          <div class="card-title">합격</div>
+          <div class="card-body">생활기록부 관리 + 입시콘서트 + 3중담임제로 수시·정시 <strong>맞춤 합격 전략</strong> 완성</div>
+          <div class="badge orange">핵심 서비스: 입시담임·생활기록부</div>
+        </div>
+        <div class="card blue">
+          <div class="card-icon">💪</div>
+          <div class="card-title">자기관리 역량</div>
+          <div class="card-body">플래너·몰입관·바이오리듬으로 <strong>스스로 계획하고 실행하는 습관</strong> 체득</div>
+          <div class="badge blue">핵심 서비스: 플래너·몰입관</div>
+        </div>
+        <div class="card green">
+          <div class="card-icon">🌟</div>
+          <div class="card-title">동기·자존감</div>
+          <div class="card-body">빌보드·올키 장학·CA 멘토링으로 <strong>"나도 할 수 있다"</strong>는 자기효능감 형성</div>
+          <div class="badge green">핵심 서비스: 빌보드·올키·CA</div>
+        </div>
+        <div class="card">
+          <div class="card-icon">💰</div>
+          <div class="card-title">경제적 지원</div>
+          <div class="card-body">성적 향상 시 수강료 100% 환급, 꿈나무 장학, 260억 원 규모의 장학 시스템</div>
+          <div class="badge">핵심 서비스: 올키·꿈나무 장학</div>
+        </div>
+        <div class="card white">
+          <div class="card-icon">👨‍👩‍👧</div>
+          <div class="card-title">부모 신뢰</div>
+          <div class="card-body">올클관리 실시간 현황 + 담임 소통으로 <strong>가정-학원 신뢰 관계</strong> 구축</div>
+          <div class="badge">핵심 서비스: 올클관리·3중담임</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       SLIDE 20 ▸ Part 4 헤더 - 체크리스트
+  ══════════════════════════════════════════ -->
+  <div class="slide theme-orange" data-index="19">
+    <div class="slide-inner">
+      <div class="section-badge">PART 4</div>
+      <div class="slide-title">신입 상담<br><span>체크리스트</span></div>
+      <div class="slide-subtitle">학생 현황 파악 → 잇올 서비스 연결까지, 빠짐없이 체크하세요</div>
+      <div class="content-grid col-3" style="flex:1;">
+        <div class="card">
+          <div class="card-icon">📋</div>
+          <div class="card-title">STEP 1 · 학생 현황 파악</div>
+          <div class="card-body">현재 성적 수준, 목표 대학, 학습 패턴, 취약 과목, 생활 습관을 체계적으로 파악합니다</div>
+        </div>
+        <div class="card orange">
+          <div class="card-icon">🔗</div>
+          <div class="card-title">STEP 2 · 서비스 매칭</div>
+          <div class="card-body">파악된 학생 상황에 맞는 잇올 서비스를 1:1로 연결합니다. 최소 3개 서비스 연결 목표</div>
+        </div>
+        <div class="card blue">
+          <div class="card-icon">🎯</div>
+          <div class="card-title">STEP 3 · 목표 설정</div>
+          <div class="card-body">단기(1개월), 중기(6개월), 장기(수능) 목표를 구체적으로 설정하고 기록합니다</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       SLIDE 21 ▸ 체크리스트 상세 ① 학생 현황
+  ══════════════════════════════════════════ -->
+  <div class="slide theme-orange" data-index="20">
+    <div class="slide-inner">
+      <div class="slide-tag">신입 상담 체크리스트 · STEP 1</div>
+      <div class="slide-title">학생 <span>현황 파악</span> 체크리스트</div>
+      <div class="check-grid" style="flex:1;">
+        <div class="check-section">
+          <div class="check-section-title">📊 성적 현황</div>
+          <div class="check-item"><div class="check-box" onclick="this.classList.toggle('checked')"></div>현재 내신 등급 (과목별)</div>
+          <div class="check-item"><div class="check-box" onclick="this.classList.toggle('checked')"></div>최근 모의고사 성적 (국·수·영·탐구)</div>
+          <div class="check-item"><div class="check-box" onclick="this.classList.toggle('checked')"></div>성적 추이 (오름세/하락세/정체)</div>
+          <div class="check-item"><div class="check-box" onclick="this.classList.toggle('checked')"></div>가장 취약한 과목·단원 파악</div>
+          <div class="check-item"><div class="check-box" onclick="this.classList.toggle('checked')"></div>LCA 진단 실시 여부 확인</div>
+        </div>
+        <div class="check-section">
+          <div class="check-section-title">🎯 목표 및 진로</div>
+          <div class="check-item"><div class="check-box" onclick="this.classList.toggle('checked')"></div>목표 대학·학과 (수시/정시 구분)</div>
+          <div class="check-item"><div class="check-box" onclick="this.classList.toggle('checked')"></div>수능 목표 등급 설정</div>
+          <div class="check-item"><div class="check-box" onclick="this.classList.toggle('checked')"></div>생활기록부 관리 현황</div>
+          <div class="check-item"><div class="check-box" onclick="this.classList.toggle('checked')"></div>비교과 활동 현황 (동아리·봉사 등)</div>
+          <div class="check-item"><div class="check-box" onclick="this.classList.toggle('checked')"></div>입시 전략 방향 논의 (수시/정시)</div>
+        </div>
+        <div class="check-section">
+          <div class="check-section-title">⏰ 학습 패턴</div>
+          <div class="check-item"><div class="check-box" onclick="this.classList.toggle('checked')"></div>일일 학습 시간 (평일/주말)</div>
+          <div class="check-item"><div class="check-box" onclick="this.classList.toggle('checked')"></div>자습/강의 비율</div>
+          <div class="check-item"><div class="check-box" onclick="this.classList.toggle('checked')"></div>집중 지속 시간 (몇 분 가능?)</div>
+          <div class="check-item"><div class="check-box" onclick="this.classList.toggle('checked')"></div>스마트폰 사용 패턴</div>
+          <div class="check-item"><div class="check-box" onclick="this.classList.toggle('checked')"></div>수면 시간 및 기상 시간</div>
+        </div>
+        <div class="check-section">
+          <div class="check-section-title">💬 심리·동기</div>
+          <div class="check-item"><div class="check-box" onclick="this.classList.toggle('checked')"></div>공부 동기 수준 (자발적/강제적)</div>
+          <div class="check-item"><div class="check-box" onclick="this.classList.toggle('checked')"></div>스트레스·번아웃 여부</div>
+          <div class="check-item"><div class="check-box" onclick="this.classList.toggle('checked')"></div>경쟁 vs 협력 선호도</div>
+          <div class="check-item"><div class="check-box" onclick="this.classList.toggle('checked')"></div>장학 혜택 필요 여부</div>
+          <div class="check-item"><div class="check-box" onclick="this.classList.toggle('checked')"></div>멘토링 희망 여부 (CA 멘토)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       SLIDE 22 ▸ 체크리스트 ② 서비스 연결
+  ══════════════════════════════════════════ -->
+  <div class="slide theme-orange" data-index="21">
+    <div class="slide-inner">
+      <div class="slide-tag">신입 상담 체크리스트 · STEP 2</div>
+      <div class="slide-title">잇올 서비스 <span>연결 체크리스트</span></div>
+      <div class="check-grid" style="flex:1;">
+        <div class="check-section">
+          <div class="check-section-title">📚 학습 시스템</div>
+          <div class="check-item"><div class="check-box" onclick="this.classList.toggle('checked')"></div><strong>더박스 AI</strong> — AI 취약점 분석 안내 완료</div>
+          <div class="check-item"><div class="check-box" onclick="this.classList.toggle('checked')"></div><strong>LCA 진단</strong> — 학습역량 진단 일정 확인</div>
+          <div class="check-item"><div class="check-box" onclick="this.classList.toggle('checked')"></div><strong>스파르타 플래너</strong> — 앱 설치 및 첫 계획 수립</div>
+          <div class="check-item"><div class="check-box" onclick="this.classList.toggle('checked')"></div><strong>실전바이오리듬</strong> — 수능 리듬 훈련 일정 공유</div>
+        </div>
+        <div class="check-section">
+          <div class="check-section-title">🏠 몰입 환경</div>
+          <div class="check-item"><div class="check-box" onclick="this.classList.toggle('checked')"></div><strong>몰입관</strong> — 이용 안내 및 좌석 배정</div>
+          <div class="check-item"><div class="check-box" onclick="this.classList.toggle('checked')"></div><strong>올클관리</strong> — 학부모 앱 설치·연동</div>
+          <div class="check-item"><div class="check-box" onclick="this.classList.toggle('checked')"></div><strong>잇올티처스</strong> — 담임 배정 및 첫 면담 일정</div>
+          <div class="check-item"><div class="check-box" onclick="this.classList.toggle('checked')"></div><strong>3중담임제</strong> — 학습/생활/입시 담임 소개</div>
+        </div>
+        <div class="check-section">
+          <div class="check-section-title">🏆 동기·성과 시스템</div>
+          <div class="check-item"><div class="check-box" onclick="this.classList.toggle('checked')"></div><strong>빌보드</strong> — 몰공·성적 빌보드 설명</div>
+          <div class="check-item"><div class="check-box" onclick="this.classList.toggle('checked')"></div><strong>올키 장학</strong> — 성적 올키 프리미엄 안내</div>
+          <div class="check-item"><div class="check-box" onclick="this.classList.toggle('checked')"></div><strong>꿈나무 장학</strong> — 해당 여부 확인 및 신청 안내</div>
+          <div class="check-item"><div class="check-box" onclick="this.classList.toggle('checked')"></div><strong>CA 멘토링</strong> — 희망 시 매칭 신청</div>
+        </div>
+        <div class="check-section">
+          <div class="check-section-title">🎓 입시 전략</div>
+          <div class="check-item"><div class="check-box" onclick="this.classList.toggle('checked')"></div><strong>잇올 생활기록부</strong> — 서비스 소개 및 등록</div>
+          <div class="check-item"><div class="check-box" onclick="this.classList.toggle('checked')"></div><strong>공식 모의고사</strong> — 다음 시험 일정 안내 (연 8회)</div>
+          <div class="check-item"><div class="check-box" onclick="this.classList.toggle('checked')"></div><strong>입시콘서트</strong> — 다음 설명회 일정 공유</div>
+          <div class="check-item"><div class="check-box" onclick="this.classList.toggle('checked')"></div>학생 상황에 맞는 서비스 <strong>최소 3개 연결 완료</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       SLIDE 23 ▸ 체크리스트 ③ 목표 설정
+  ══════════════════════════════════════════ -->
+  <div class="slide theme-orange" data-index="22">
+    <div class="slide-inner">
+      <div class="slide-tag">신입 상담 체크리스트 · STEP 3</div>
+      <div class="slide-title">목표 설정 &amp; <span>상담 마무리</span></div>
+      <div class="content-grid col-2" style="flex:1;">
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div class="check-section">
+            <div class="check-section-title">🎯 단기 목표 (1개월)</div>
+            <div class="check-item"><div class="check-box" onclick="this.classList.toggle('checked')"></div>LCA 진단 완료 및 약점 1순위 파악</div>
+            <div class="check-item"><div class="check-box" onclick="this.classList.toggle('checked')"></div>스파르타 플래너 1주일 실행률 70% 이상</div>
+            <div class="check-item"><div class="check-box" onclick="this.classList.toggle('checked')"></div>몰입관 주 5회 이상 이용</div>
+            <div class="check-item"><div class="check-box" onclick="this.classList.toggle('checked')"></div>첫 담임 면담 진행</div>
+          </div>
+          <div class="check-section">
+            <div class="check-section-title">📅 중기 목표 (3~6개월)</div>
+            <div class="check-item"><div class="check-box" onclick="this.classList.toggle('checked')"></div>취약 과목 1등급 이상 향상</div>
+            <div class="check-item"><div class="check-box" onclick="this.classList.toggle('checked')"></div>모의고사 목표 등급 달성</div>
+            <div class="check-item"><div class="check-box" onclick="this.classList.toggle('checked')"></div>올키 장학 조건 진입</div>
+            <div class="check-item"><div class="check-box" onclick="this.classList.toggle('checked')"></div>입시콘서트 1회 이상 참여</div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div class="check-section">
+            <div class="check-section-title">🏫 장기 목표 (수능/입시)</div>
+            <div class="check-item"><div class="check-box" onclick="this.classList.toggle('checked')"></div>목표 대학·학과 최종 확정</div>
+            <div class="check-item"><div class="check-box" onclick="this.classList.toggle('checked')"></div>수시 6장 지원 전략 완성</div>
+            <div class="check-item"><div class="check-box" onclick="this.classList.toggle('checked')"></div>실전바이오리듬 수능 당일 적용</div>
+            <div class="check-item"><div class="check-box" onclick="this.classList.toggle('checked')"></div>합격 후 CA 멘토 역할 도전</div>
+          </div>
+          <div class="check-section">
+            <div class="check-section-title">✅ 상담 마무리 확인</div>
+            <div class="check-item"><div class="check-box" onclick="this.classList.toggle('checked')"></div>학생·학부모 모두 서비스 이해 완료</div>
+            <div class="check-item"><div class="check-box" onclick="this.classList.toggle('checked')"></div>다음 면담 일정 확정</div>
+            <div class="check-item"><div class="check-box" onclick="this.classList.toggle('checked')"></div>긴급 연락 채널(카카오/문자) 공유</div>
+            <div class="check-item"><div class="check-box" onclick="this.classList.toggle('checked')"></div>상담 내용 잇올티처스 기록 완료</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       SLIDE 24 ▸ Q&A 마무리
+  ══════════════════════════════════════════ -->
+  <div class="slide theme-navy" data-index="23">
+    <div class="cover-deco"></div>
+    <div class="cover-deco2"></div>
+    <div class="slide-inner cover-content">
+      <div style="font-size:40px;margin-bottom:12px;">🙋‍♀️🙋‍♂️</div>
+      <div class="cover-main" style="color:#ffd600;">Q &amp; A</div>
+      <div class="cover-sub">질문이 있으신 분은 편하게 말씀해 주세요!</div>
+      <div style="background:rgba(255,255,255,0.08);border-radius:14px;padding:20px 28px;margin:16px 0;max-width:580px;text-align:left;">
+        <div style="font-size:12px;font-weight:800;color:#ffd600;margin-bottom:10px;">📌 오늘 강의 핵심 요약</div>
+        <div style="font-size:11.5px;line-height:1.8;opacity:0.9;">
+          ① 성적향상·합격 = 기억관리 + 메타인지 + 동기 + 환경 + 바이오리듬<br>
+          ② 잇올의 모든 서비스는 학습이론에 근거한 시스템이다<br>
+          ③ 학생 유형별로 최적 서비스 조합을 처방하는 것이 핵심<br>
+          ④ 상담은 "문제 파악 → 서비스 연결 → 목표 설정" 순서로<br>
+          ⑤ 체크리스트로 빠짐없이, 최소 3개 서비스를 반드시 연결
+        </div>
+      </div>
+      <div class="cover-tags">
+        <span class="cover-tag">📚 스파르타 플래너</span>
+        <span class="cover-tag">🤖 더박스 AI</span>
+        <span class="cover-tag">🏠 몰입관</span>
+        <span class="cover-tag">🏆 올키 장학</span>
+        <span class="cover-tag">⏰ 실전바이오리듬</span>
+      </div>
+      <div style="margin-top:20px;font-size:11px;opacity:0.5;">교과입시팀 | 잇올(itall) 강사교육 | 2026</div>
+    </div>
+  </div>
+
+</div><!-- /slideWrapper -->
+
+<!-- ░░ NAVIGATION ░░ -->
+<div id="navBar">
+  <button onclick="prevSlide()">← 이전</button>
+  <div id="dotNav"></div>
+  <button onclick="nextSlide()">다음 →</button>
+</div>
+
+<script>
+  // ─── 상태 ───────────────────────────────────────
+  let current = 0;
+  let editMode = false;
+
+  // ─── 초기화 ─────────────────────────────────────
+  function getSlides() { return document.querySelectorAll('.slide'); }
+
+  function buildDots() {
+    const nav = document.getElementById('dotNav');
+    nav.innerHTML = '';
+    getSlides().forEach((_, i) => {
+      const d = document.createElement('div');
+      d.className = 'dot' + (i === current ? ' active' : '');
+      d.onclick = () => goTo(i);
+      nav.appendChild(d);
+    });
+  }
+
+  function goTo(n) {
+    const slides = getSlides();
+    if (n < 0 || n >= slides.length) return;
+    slides[current].classList.remove('active');
+    current = n;
+    slides[current].classList.add('active');
+    const pct = ((current + 1) / slides.length * 100).toFixed(2);
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('slideCounter').textContent = (current + 1) + ' / ' + slides.length;
+    buildDots();
+  }
+
+  function nextSlide() { goTo(current + 1); }
+  function prevSlide() { goTo(current - 1); }
+
+  // ─── 키보드 ─────────────────────────────────────
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') nextSlide();
+    if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')   prevSlide();
+  });
+
+  // ─── 편집 모드 ───────────────────────────────────
+  function toggleEdit() {
+    editMode = !editMode;
+    const btn = document.getElementById('editBtn');
+    document.querySelectorAll('.slide-inner *').forEach(el => {
+      if (el.children.length === 0) {
+        el.contentEditable = editMode ? 'true' : 'false';
+      }
+    });
+    btn.textContent = editMode ? '✅ 편집 완료' : '✏️ 편집 모드';
+    btn.classList.toggle('active', editMode);
+  }
+
+  // ─── 슬라이드 추가 ──────────────────────────────
+  function addSlide() {
+    const newSlide = document.createElement('div');
+    newSlide.className = 'slide theme-blue';
+    newSlide.innerHTML = `
+      <div class="slide-inner">
+        <div class="slide-title" contenteditable="false">새 슬라이드 제목</div>
+        <div style="flex:1;display:flex;align-items:center;justify-content:center;opacity:0.4;font-size:14px;">내용을 입력하려면 편집 모드를 켜세요</div>
+      </div>`;
+    const slides = getSlides();
+    const ref = slides[current].nextSibling;
+    document.getElementById('slideWrapper').insertBefore(newSlide, ref);
+    goTo(current + 1);
+    buildDots();
+  }
+
+  // ─── 슬라이드 삭제 ──────────────────────────────
+  function deleteSlide() {
+    const slides = getSlides();
+    if (slides.length <= 1) return alert('마지막 슬라이드는 삭제할 수 없습니다.');
+    const toRemove = slides[current];
+    const newCurrent = current > 0 ? current - 1 : 0;
+    toRemove.remove();
+    current = newCurrent;
+    getSlides()[current].classList.add('active');
+    const pct = ((current + 1) / getSlides().length * 100).toFixed(2);
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('slideCounter').textContent = (current + 1) + ' / ' + getSlides().length;
+    buildDots();
+  }
+
+  // ─── PPTX 다운로드 ──────────────────────────────
+  async function exportPPTX() {
+    if (typeof PptxGenJS === 'undefined') {
+      alert('PPTX 라이브러리를 불러오는 중입니다. 잠시 후 다시 시도해 주세요.');
+      return;
+    }
+    const pptx = new PptxGenJS();
+    pptx.layout = 'LAYOUT_WIDE';
+    const slides = getSlides();
+    slides.forEach((slide, i) => {
+      const pSlide = pptx.addSlide();
+      // 배경색 추출
+      const cls = slide.className;
+      let bgColor = '0D1B4B';
+      if (cls.includes('theme-blue'))   bgColor = '1A5FAD';
+      if (cls.includes('theme-orange')) bgColor = 'F5821F';
+      if (cls.includes('theme-green'))  bgColor = '166534';
+      if (cls.includes('theme-purple')) bgColor = '5B21B6';
+      if (cls.includes('theme-teal'))   bgColor = '0E7490';
+      pSlide.background = { color: bgColor };
+      const title = slide.querySelector('.slide-title, .cover-main');
+      const titleText = title ? title.innerText.replace(/\n/g, ' ') : ('슬라이드 ' + (i + 1));
+      pSlide.addText(titleText, {
+        x: 0.4, y: 0.3, w: 8.8, h: 1.0,
+        fontSize: 24, bold: true, color: 'FFFFFF', wrap: true
+      });
+      const bodies = slide.querySelectorAll('.card-body, .qa-a, .card-title');
+      let yPos = 1.6;
+      bodies.forEach(b => {
+        if (yPos > 4.5) return;
+        pSlide.addText(b.innerText, {
+          x: 0.4, y: yPos, w: 8.8, h: 0.5,
+          fontSize: 11, color: 'FFFFFF', wrap: true
+        });
+        yPos += 0.55;
+      });
+    });
+    await pptx.writeFile({ fileName: '잇올_상담교육_강의PPT.pptx' });
+  }
+
+  // ─── 초기 실행 ───────────────────────────────────
+  buildDots();
+</script>
+</body>
+</html>
